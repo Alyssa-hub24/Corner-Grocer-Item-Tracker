@@ -1,10 +1,5 @@
 # Corner-Grocer-Item-Tracker
-A C++ program that counts user purchases, searches for items, and displays their grocery list as a histogram. Below is the links to each of the programs files:
-
-- **[View Core Logic & Data Processing (`ItemTracker.cpp`)](./ItemTracker.cpp)**
-- **[View Class Header & Encapsulation (`ItemTracker.h`)](./ItemTracker.h)**
-- **[View Main Application Entry (`Main.cpp`)](./main.cpp)**
-- **[View Automated Output Data (`frequency.dat`)](./frequency.dat)**
+A C++ program that counts user purchases, searches for items, and displays their grocery list as a histogram.
 
 **Project Summary**
 
