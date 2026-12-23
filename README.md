@@ -1,5 +1,10 @@
 # Corner-Grocer-Item-Tracker
-A C++ program that counts user purchases, searches for items, and displays their grocery list as a histogram.
+A C++ program that counts user purchases, searches for items, and displays their grocery list as a histogram. Below is the links to each of the programs files:
+
+- **[View Core Logic & Data Processing (`ItemTracker.cpp`)](./ItemTracker.cpp)**
+- **[View Class Header & Encapsulation (`ItemTracker.h`)](./ItemTracker.h)**
+- **[View Main Application Entry (`Main.cpp`)](./main.cpp)**
+- **[View Automated Output Data (`frequency.dat`)](./frequency.dat)**
 
 **Project Summary**
 
@@ -16,3 +21,44 @@ When compiling, I had several errors because Eclipse required ISO C++11. To fix 
 **Transferable Skills & Maintainability**
 
 Compiling this project strengthened my core object-oriented programming concepts and reinforced separating class declarations (.h) from implementation (.cpp), managing key-value pairs with std::map, and writing defensive input validation. By adding user-friendly comments, I enable other developers to read, interpret, and extend the code without errors during handoffs.
+
+**Main C++ Code Used for Data Aggregation & Backup Filing**
+
+- Main aggregation section (dataLoadFile):
+
+```sql
+void ItemTracker::dataLoadFile(const std::string& groceryInputFileName) {
+	std::fstream mainInputFile(groceryInputFileName.c_str());
+	std::string currGroceryItem;
+
+	if (!mainInputFile.is_open()) {
+		std::cerr << "Error: Input file " << groceryInputFileName << " was unable to open." << std::endl;
+		return;
+	}
+
+	while (mainInputFile >> currGroceryItem) {
+		groceryItemMap[currGroceryItem]++;
+	}
+
+	mainInputFile.close();
+}
+```
+
+- Main Backup Filing System (backupFile):
+
+```sql
+void ItemTracker::backupFile(const std::string& groceryOutputFileName) const {
+	std::ofstream mainOutputFile(groceryOutputFileName.c_str());
+
+	if (!mainOutputFile.is_open()) {
+		std::cerr << "Error: Unable to create the backup file " << groceryOutputFileName << std::endl;
+		return;
+	}
+
+	for (const std::pair<const std::string, int>& itemFrequency : groceryItemMap) {
+		mainOutputFile << itemFrequency.first << " " << itemFrequency.second << std::endl;
+	}
+	mainOutputFile.close();
+
+}
+```
